@@ -1,0 +1,36 @@
+# SOKE Generator Configuration
+# Paper: Sections 3.2, 3.3
+
+model:
+  num_codes: 512
+  hidden_dim: 1024      # mBart hidden size
+  num_decoder_layers: 6
+  num_heads: 8
+  dropout: 0.1
+  mbart_path: deps/mbart-h2s-csl-phoenix
+
+training:
+  epochs: 50
+  batch_size: 16
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  datasets:
+    - how2sign
+    - csl_daily
+    - phoenix
+  tokenizer_ckpt: checkpoints/tokenizer_best.pt
+
+retrieval:
+  sign_dict_path: null  # path to sign_dict.pkl if available
+  use_retrieval: false  # set true to enable retrieval augmentation
+
+data:
+  data_root: data/
+  max_pose_len: 300
+  max_text_len: 64
+
+logging:
+  use_wandb: false
+  project: soke-generator
+  save_dir: checkpoints/
