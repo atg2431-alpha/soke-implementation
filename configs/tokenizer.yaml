@@ -1,0 +1,30 @@
+# Decoupled Tokenizer (DeTok) Configuration
+# Paper: Section 3.1
+
+model:
+  num_codes: 512        # VQ codebook size per body part
+  latent_dim: 256       # Latent space dimensionality
+  hidden_dim: 256       # MLP hidden dimension
+  commitment_cost: 0.25 # Weight for commitment loss in VQ objective
+
+training:
+  epochs: 100
+  batch_size: 32
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  max_pose_len: 300
+  grad_clip: 1.0
+  datasets:
+    - how2sign
+    - csl_daily
+    - phoenix
+
+data:
+  data_root: data/
+  mbart_path: deps/mbart-h2s-csl-phoenix
+  normalize: true
+
+logging:
+  use_wandb: false
+  project: soke-tokenizer
+  save_dir: checkpoints/
